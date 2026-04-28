@@ -1,0 +1,91 @@
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&display=swap");
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+}
+
+body {
+  font-family: "Quicksand", sans-serif;
+  background-color: #0f172a;
+  touch-action: none;
+}
+
+#bg-image {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("https://c4.wallpaperflare.com/wallpaper/912/1009/176/street-digital-art-artwork-wallpaper-preview.jpg");
+  background-size: cover;
+  background-position: center;
+  transition:
+    filter 2s ease,
+    transform 2s ease;
+  z-index: -2;
+}
+
+#bg-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  transition: opacity 2s ease;
+  z-index: -1;
+}
+
+.content-active #bg-image {
+  filter: blur(8px);
+  transform: scale(1.1);
+}
+.content-active #bg-overlay {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.floating-heart {
+  position: absolute;
+  pointer-events: none;
+  animation: float 6s linear infinite;
+  z-index: 0;
+  opacity: 0.8;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+.glass {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 25px rgba(125, 211, 252, 0.2);
+}
+
+.swal2-popup {
+  background: rgba(30, 41, 59, 0.95) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  color: white !important;
+  border-radius: 2rem !important;
+  width: 90% !important;
+  max-width: 400px !important;
+}
